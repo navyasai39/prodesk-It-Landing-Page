@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prodesk IT Landing Page">
+<title>Prodesk IT Landing Page</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:Arial,sans-serif;line-height:1.6;color:#333;transition:.3s;}
+header{
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    z-index: 1000;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+nav{display:flex;justify-content:space-between;align-items:center;}
+.logo h2{color:#06f;}
+.nav-links{display:flex;list-style:none;gap:25px;}
+.nav-links a{text-decoration:none;color:#333;font-weight:bold;transition:.3s;}
+.nav-links a:hover{color:#06f;}
+.controls{display:flex;align-items:center;gap:15px;}
+#theme-toggle{border:none;background:#06f;color:#fff;padding:8px 14px;border-radius:5px;cursor:pointer;}
+#theme-toggle:hover{background:#004dcc;}
+.hamburger{display:none;font-size:24px;cursor:pointer;}
+.hero{min-height:75vh; display:flex;flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px;}
+.hero h1{font-size:3rem;margin-bottom:20px;}
+.hero p{max-width:600px;margin-bottom:30px;}
+.btn{background:#06f;color:#fff;padding:15px 35px;border:none;border-radius:5px;cursor:pointer;transition:.3s;}
+.btn:hover{transform:scale(1.05);background:#004dcc;}
+.about,.contact{padding:40px 8%;text-align:center;}
+.about p,.contact p{max-width:800px;margin:15px auto;}
+.services-title{
+text-align:center; margin:10px 0 15px;}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:20px 8% 40px;}
+.card{background:#f4f4f4;padding:30px;border-radius:10px;text-align:center;transition:.3s;}
+.card i{font-size:40px;color:#06f;margin-bottom:15px;}
+.card:hover{transform:translateY(-10px);box-shadow:0 10px 20px rgba(0,0,0,.2);}
+footer{background:#222;color:#fff;text-align:center;padding:30px;}
+.social-icons{margin-top:15px}.social-icons i{margin:0 10px;font-size:22px;}
+.dark-theme{background:#121212;color:#fff;}
+.dark-theme header{
+    background: rgba(20,20,20,0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.dark-theme .nav-links a,.dark-theme h1,.dark-theme h2,.dark-theme h3,.dark-theme p{color:#fff;}
+.dark-theme .card{background:#1e1e1e;color:#fff;}
+@media(max-width:768px){
+.nav-links{display:none;flex-direction:column;position:absolute;top:80px;right:8%;background:#fff;padding:20px;border-radius:10px;}
+.nav-links.show{display:flex;}
+.hamburger{display:block;}
+.services{grid-template-columns:1fr;}
+.hero h1{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo"><h2>Prodesk IT</h2></div>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="controls">
+<button id="theme-toggle">Dark Mode</button>
+<div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+<h1>We Build Digital Experiences</h1>
+<p>Helping businesses grow with modern websites, SEO and digital marketing solutions.</p>
+<button class="btn" onclick="location.href='#contact'">
+    Get Started
+</button>
+</section>
+
+<section id="about" class="about">
+<h2>About Us</h2>
+<p>Prodesk IT provides professional web development, SEO, and digital marketing services. We help businesses build a strong online presence with modern, responsive, and user-friendly digital solutions.</p>
+</section>
+
+<h2 id="services" class="services-title">Our Services</h2>
+<section class="services">
+<div class="card"><i class="fa-solid fa-code"></i><h3>Web Development</h3><p>Responsive and modern websites for your business.</p></div>
+<div class="card"><i class="fa-solid fa-chart-line"></i><h3>SEO</h3><p>Boost your website ranking and reach more customers.</p></div>
+<div class="card"><i class="fa-solid fa-bullhorn"></i><h3>Digital Marketing</h3><p>Grow your business with smart marketing strategies.</p></div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<p>Email: info@prodeskit.com</p>
+<p>Phone: +91 9876543210</p>
+<p>Address: Hyderabad, India</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Prodesk IT</p>
+<div class="social-icons">
+<i class="fa-brands fa-facebook"></i>
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-twitter"></i>
+</div>
+</footer>
+
+<script>
+const themeBtn=document.getElementById("theme-toggle");
+themeBtn.addEventListener("click",()=>{
+ document.body.classList.toggle("dark-theme");
+ themeBtn.innerText=document.body.classList.contains("dark-theme")?"Light Mode":"Dark Mode";
+});
+document.querySelector(".hamburger").addEventListener("click",()=>{
+ document.querySelector(".nav-links").classList.toggle("show");
+});
+</script>
+</body>
+</html>
